@@ -6,6 +6,7 @@ const MAP = (() => {
 	const regions = {
 		north: {
 			name: "the north bank",
+			label: { text: "North bank", x: 690, y: 518, anchor: "middle" },
 			point: [545, 600],
 			outline: [[12, 114], [1106, 114], [1106, 702], [1030, 702], [930, 699], [820, 703], [660, 703], [628, 690], [600, 692],
 				[440, 694], [390, 700], [352, 696], [346, 682], [328, 682], [300, 690], [232, 688], [208, 708], [168, 752],
@@ -13,6 +14,7 @@ const MAP = (() => {
 		},
 		kneiphof: {
 			name: "Kneiphof island",
+			label: { text: "Kneiphof", x: 440, y: 838, anchor: "middle" },
 			point: [640, 812],
 			outline: [[240, 728], [290, 726], [298, 704], [314, 704], [320, 726], [372, 734], [560, 740], [600, 730], [690, 746],
 				[860, 746], [886, 768], [880, 815], [876, 890], [866, 935], [855, 968], [600, 970], [590, 980], [420, 980], [404, 960],
@@ -21,6 +23,7 @@ const MAP = (() => {
 		},
 		lomse: {
 			name: "Lomse island",
+			label: { text: "Lomse", x: 1015, y: 1068, anchor: "middle" },
 			point: [944, 884],
 			outline: [[948, 752], [990, 762], [1106, 764], [1106, 1254], [1014, 1252], [990, 1250], [950, 1252], [890, 1240],
 				[848, 1214], [828, 1170], [822, 1120], [836, 1084], [872, 1040], [897, 1012], [906, 978], [920, 925], [929, 880],
@@ -28,6 +31,7 @@ const MAP = (() => {
 		},
 		south: {
 			name: "the south bank",
+			label: { text: "South bank", x: 635, y: 1168, anchor: "middle" },
 			point: [115, 1135],
 			outline: [[12, 1026], [60, 1034], [134, 1032], [152, 1024], [240, 1022], [344, 1028], [372, 1026], [394, 1030],
 				[398, 1060], [410, 1058], [420, 1028], [784, 1030], [790, 1042], [756, 1104], [738, 1144], [736, 1200], [744, 1216],
@@ -36,37 +40,39 @@ const MAP = (() => {
 	};
 
 	// `before` and `after` are the streets on either side of the bridge deck.
-	const bridge = (name, joins, before, deck, after) => ({
+	// `label` is where the name is written: [x, y, anchor].
+	const bridge = (name, label, joins, before, deck, after) => ({
 		name, joins, deck,
+		label: { text: name, x: label[0], y: label[1], anchor: label[2] },
 		route: [regions[joins[0]].point, ...before, ...deck, ...after, regions[joins[1]].point],
 	});
 
 	const bridges = {
-		kraemer: bridge("Krämerbrücke", ["north", "kneiphof"],
+		kraemer: bridge("Krämerbrücke", [290, 722, "end"], ["north", "kneiphof"],
 			[[540, 586], [526, 577], [360, 576], [349, 586], [346, 630], [341, 655]],
 			[[338, 682], [326, 701], [313, 726]],
 			[[304, 748], [290, 762], [283, 782], [294, 792], [420, 793], [560, 793], [612, 793]]),
-		schmiede: bridge("Schmiedebrücke", ["north", "kneiphof"],
+		schmiede: bridge("Schmiedebrücke", [632, 745, "start"], ["north", "kneiphof"],
 			[[545, 636], [558, 648], [604, 648], [615, 655], [618, 668]],
 			[[616, 688], [602, 707], [590, 727]],
 			[[575, 757], [562, 766], [554, 782], [566, 799], [608, 799]]),
-		holz: bridge("Holzbrücke", ["north", "lomse"],
+		holz: bridge("Holzbrücke", [1106, 672, "end"], ["north", "lomse"],
 			[[552, 630], [566, 641], [612, 640], [640, 645], [715, 645], [742, 650], [880, 651], [894, 658], [895, 688]],
 			[[912, 694], [932, 718], [948, 752]],
 			[[956, 775], [956, 800], [953, 850]]),
-		honig: bridge("Honigbrücke", ["kneiphof", "lomse"],
+		honig: bridge("Honigbrücke", [900, 935, "middle"], ["kneiphof", "lomse"],
 			[[650, 846], [662, 861], [745, 862], [775, 864], [818, 864], [836, 868], [858, 872]],
 			[[872, 873], [900, 871], [930, 873]],
 			[]),
-		gruene: bridge("Grüne Brücke", ["kneiphof", "south"],
+		gruene: bridge("Grüne Brücke", [150, 1078, "middle"], ["kneiphof", "south"],
 			[[636, 846], [622, 855], [254, 855], [241, 862], [233, 880], [223, 898], [198, 925]],
 			[[188, 955], [177, 972], [162, 990], [150, 1010], [141, 1027]],
 			[[133, 1055], [124, 1095]]),
-		koettel: bridge("Köttelbrücke", ["kneiphof", "south"],
+		koettel: bridge("Köttelbrücke", [415, 1010, "start"], ["kneiphof", "south"],
 			[[642, 852], [628, 861], [434, 861], [424, 870], [415, 898], [402, 920]],
 			[[399, 953], [390, 967], [375, 985], [361, 1012], [355, 1030]],
 			[[347, 1046], [344, 1064], [352, 1084], [340, 1120], [328, 1148], [316, 1158], [140, 1158]]),
-		hohe: bridge("Hohe Brücke", ["lomse", "south"],
+		hohe: bridge("Hohe Brücke", [925, 1292, "end"], ["lomse", "south"],
 			[[936, 912], [928, 945], [918, 985], [916, 1010], [908, 1035], [888, 1078], [878, 1106], [881, 1130], [889, 1148],
 				[904, 1166], [930, 1183], [952, 1200], [985, 1226]],
 			[[1003, 1243], [988, 1261], [972, 1280], [961, 1300], [952, 1321]],

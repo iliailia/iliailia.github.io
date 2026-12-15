@@ -66,23 +66,32 @@
 		return g;
 	}
 
-	const regionChoices = {}, bridgeChoices = {};
+	function write({ text, x, y, anchor }, parent) {
+		const label = element("text", { class: "label", x, y, "text-anchor": anchor }, parent);
+		label.textContent = text;
+		return label;
+	}
+
+	const regionChoices = {}, bridgeChoices = {}, regionLabels = {};
 	for (const [id, region] of Object.entries(regions)) {
 		const g = regionChoices[id] = choice(svg.querySelector(".regions"), "region", id, start);
 		element("path", { class: "area", d: polygon(region.outline) }, g);
+		regionLabels[id] = write(region.label, svg.querySelector(".names"));
 	}
 	for (const [id, bridge] of Object.entries(bridges)) {
 		const g = bridgeChoices[id] = choice(svg.querySelector(".bridges"), "bridge", id, cross);
 		element("path", { class: "deck", d: band(bridge.deck, 15) }, g);
 		element("path", { class: "hit", d: polyline(bridge.deck) }, g);
+		write(bridge.label, g);
 	}
 
-	// Keeps every bridge at least 46 CSS pixels wide to touch, however small the map.
-	function sizeHitAreas() {
+	// Keeps bridges at least 46 CSS pixels wide to touch and names readable, however small the map.
+	function fitToScale() {
 		const scale = svg.getBoundingClientRect().width / MAP.width;
 		svg.style.setProperty("--hit", Math.max(56, 46 / scale));
+		svg.style.setProperty("--label", `${Math.min(39, Math.max(30, 12 / scale))}px`);
 	}
-	new ResizeObserver(sizeHitAreas).observe(svg);
+	new ResizeObserver(fitToScale).observe(svg);
 
 	/* Trail */
 
@@ -182,6 +191,7 @@
 
 		for (const [id, g] of Object.entries(regionChoices)) {
 			setChoice(g, !walk.region, (walk.region ? "" : "Start on ") + regions[id].name);
+			regionLabels[id].classList.toggle("shown", !walk.region || walk.region === id);
 		}
 		for (const [id, g] of Object.entries(bridgeChoices)) {
 			const { name, joins } = bridges[id];

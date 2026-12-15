@@ -98,12 +98,43 @@ p {
 		fill: rgba(194, 19, 47, .3);
 		stroke: var(--route);
 	}
+
+	[tabindex]:hover .label {
+		fill: var(--route);
+	}
 }
 
 [tabindex]:focus-visible .area, [tabindex]:focus-visible .deck {
 	fill: rgba(23, 70, 199, .14);
 	stroke: var(--focus);
 	stroke-width: 6;
+}
+
+/* Names, in the manner of the title on Merian's engraving */
+
+.label {
+	fill: var(--ink);
+	stroke: var(--paper);
+	stroke-width: .36em;
+	stroke-linejoin: round;
+	paint-order: stroke;
+	font-family: 'IM Fell DW Pica SC', serif;
+	font-size: var(--label, 30px);
+	letter-spacing: .04em;
+	visibility: hidden;
+	opacity: 0;
+	transition: opacity .3s;
+}
+
+.names .label {
+	font-size: calc(var(--label, 30px) * 1.25);
+	letter-spacing: .08em;
+	pointer-events: none;
+}
+
+.names .shown, [tabindex] .label {
+	visibility: visible;
+	opacity: 1;
 }
 
 /* The walk */
@@ -264,7 +295,7 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.area, .deck {
+	.area, .deck, .label {
 		transition: none;
 	}
 }
