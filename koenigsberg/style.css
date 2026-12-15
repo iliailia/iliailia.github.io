@@ -1,0 +1,258 @@
+:root {
+	--paper: #f9f6f1;
+	--ink: #2b2420;
+	--faded: #756b62;
+	--route: #c2132f;
+	--focus: #1746c7;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background-color: var(--paper);
+	color: var(--ink);
+	font-family: 'PT Sans', sans-serif;
+	font-size: 17px;
+	line-height: 1.4;
+}
+
+main {
+	display: grid;
+	gap: 12px;
+	max-width: 640px;
+	margin: 0 auto;
+	padding: 16px 0;
+}
+
+main > :not(svg) {
+	padding: 0 16px;
+}
+
+h1 {
+	margin: 0 0 4px;
+	font-size: 22px;
+	line-height: 1.2;
+}
+
+p {
+	margin: 0;
+}
+
+#map {
+	display: block;
+	width: 100%;
+	aspect-ratio: 1115 / 1320;
+	user-select: none;
+	-webkit-user-select: none;
+	-webkit-tap-highlight-color: transparent;
+	touch-action: manipulation;
+}
+
+/* Choices on the map. Only the available ones have a tabindex. */
+
+#map [role=button] {
+	outline: none;
+	pointer-events: none;
+}
+
+#map [tabindex] {
+	cursor: pointer;
+	pointer-events: auto;
+}
+
+.area, .deck {
+	fill: transparent;
+	stroke: transparent;
+	stroke-width: 4;
+	stroke-linejoin: round;
+	transition: fill .15s, stroke .15s;
+}
+
+.hit {
+	fill: none;
+	stroke: transparent;
+	stroke-width: var(--hit, 56);
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	pointer-events: stroke;
+}
+
+#map [role=button]:not([tabindex]) .hit {
+	pointer-events: none;
+}
+
+.used .deck {
+	fill: rgba(43, 36, 32, .22);
+}
+
+@media (hover: hover) {
+	[tabindex]:hover .area {
+		fill: rgba(194, 19, 47, .1);
+		stroke: rgba(194, 19, 47, .45);
+	}
+
+	[tabindex]:hover .deck {
+		fill: rgba(194, 19, 47, .3);
+		stroke: var(--route);
+	}
+}
+
+[tabindex]:focus-visible .area, [tabindex]:focus-visible .deck {
+	fill: rgba(23, 70, 199, .14);
+	stroke: var(--focus);
+	stroke-width: 6;
+}
+
+/* The walk */
+
+.trail path {
+	fill: none;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.casing {
+	stroke: var(--paper);
+	stroke-width: 9;
+}
+
+.line {
+	stroke: var(--route);
+	stroke-width: 5;
+}
+
+.stop {
+	fill: var(--route);
+}
+
+.walker {
+	fill: var(--route);
+	stroke: var(--paper);
+	stroke-width: 4;
+}
+
+/* Controls */
+
+.controls {
+	position: relative;
+}
+
+/* Room for two lines, so nothing below jumps. */
+#status {
+	min-height: 2.8em;
+	color: var(--faded);
+}
+
+#counter {
+	line-height: 44px;
+	font-size: 22px;
+	font-weight: bold;
+	font-variant-numeric: tabular-nums;
+}
+
+.buttons {
+	position: absolute;
+	top: 0;
+	right: 16px;
+	display: flex;
+	gap: 8px;
+}
+
+button {
+	min-height: 44px;
+	padding: 0 16px;
+	border: 1px solid currentColor;
+	border-radius: 4px;
+	background: none;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+
+button:disabled {
+	opacity: .4;
+	cursor: default;
+}
+
+button:not(:disabled):active {
+	background-color: rgba(43, 36, 32, .1);
+}
+
+button:focus-visible, a:focus-visible {
+	outline: 3px solid var(--focus);
+	outline-offset: 2px;
+}
+
+footer {
+	color: var(--faded);
+	font-size: 14px;
+}
+
+a {
+	color: var(--ink);
+}
+
+@media (hover: hover) {
+	button:not(:disabled):hover {
+		background-color: rgba(43, 36, 32, .07);
+	}
+
+	a:hover {
+		color: #b85c0d;
+	}
+}
+
+/* Beside the map when there is room for it. */
+@media (min-width: 800px) and (min-height: 480px) {
+	main {
+		grid-template: "map header" auto "map controls" 1fr "map footer" auto / auto 280px;
+		justify-content: center;
+		gap: 24px 32px;
+		max-width: none;
+		height: 100vh;
+		padding: 0 24px;
+	}
+
+	main > :not(svg) {
+		padding: 0;
+	}
+
+	#map {
+		grid-area: map;
+		width: auto;
+		height: 100vh;
+	}
+
+	header {
+		grid-area: header;
+		padding-top: 32px !important;
+	}
+
+	h1 {
+		margin-bottom: 12px;
+		font-size: 28px;
+	}
+
+	.controls {
+		grid-area: controls;
+	}
+
+	.buttons {
+		position: static;
+		margin-top: 16px;
+	}
+
+	footer {
+		grid-area: footer;
+		padding-bottom: 24px !important;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.area, .deck {
+		transition: none;
+	}
+}
