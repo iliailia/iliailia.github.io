@@ -180,7 +180,7 @@
 
 	function describe() {
 		if (!walk.region) return "Choose where to start.";
-		const here = `You are on ${regions[walk.region].name}.`;
+		const here = `You are ${regions[walk.region].where}.`;
 		const last = walk.crossings.at(-1);
 		return last ? `${bridges[last.bridge].name} crossed. ${here}` : `${here} Choose a bridge to cross.`;
 	}
@@ -190,7 +190,7 @@
 		const available = walk.available, count = walk.crossings.length;
 
 		for (const [id, g] of Object.entries(regionChoices)) {
-			setChoice(g, !walk.region, (walk.region ? "" : "Start on ") + regions[id].name);
+			setChoice(g, !walk.region, walk.region ? regions[id].name : `Start ${regions[id].where}`);
 			regionLabels[id].classList.toggle("shown", !walk.region || walk.region === id);
 		}
 		for (const [id, g] of Object.entries(bridgeChoices)) {

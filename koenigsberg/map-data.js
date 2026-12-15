@@ -5,8 +5,9 @@
 const MAP = (() => {
 	const regions = {
 		north: {
-			name: "the north bank",
-			label: { text: "North bank", x: 690, y: 518, anchor: "middle" },
+			name: "Altstadt",
+			where: "in Altstadt",
+			label: { text: "Altstadt", x: 690, y: 518, anchor: "middle" },
 			point: [545, 600],
 			outline: [[12, 114], [1106, 114], [1106, 702], [1030, 702], [930, 699], [820, 703], [660, 703], [628, 690], [600, 692],
 				[440, 694], [390, 700], [352, 696], [346, 682], [328, 682], [300, 690], [232, 688], [208, 708], [168, 752],
@@ -14,6 +15,7 @@ const MAP = (() => {
 		},
 		kneiphof: {
 			name: "Kneiphof island",
+			where: "on Kneiphof island",
 			label: { text: "Kneiphof", x: 440, y: 838, anchor: "middle" },
 			point: [640, 812],
 			outline: [[240, 728], [290, 726], [298, 704], [314, 704], [320, 726], [372, 734], [560, 740], [600, 730], [690, 746],
@@ -23,6 +25,7 @@ const MAP = (() => {
 		},
 		lomse: {
 			name: "Lomse island",
+			where: "on Lomse island",
 			label: { text: "Lomse", x: 1015, y: 1068, anchor: "middle" },
 			point: [944, 884],
 			outline: [[948, 752], [990, 762], [1106, 764], [1106, 1254], [1014, 1252], [990, 1250], [950, 1252], [890, 1240],
@@ -30,8 +33,9 @@ const MAP = (() => {
 				[934, 800], [936, 764]],
 		},
 		south: {
-			name: "the south bank",
-			label: { text: "South bank", x: 635, y: 1168, anchor: "middle" },
+			name: "Vorstadt",
+			where: "in Vorstadt",
+			label: { text: "Vorstadt", x: 635, y: 1168, anchor: "middle" },
 			point: [115, 1135],
 			outline: [[12, 1026], [60, 1034], [134, 1032], [152, 1024], [240, 1022], [344, 1028], [372, 1026], [394, 1030],
 				[398, 1060], [410, 1058], [420, 1028], [784, 1030], [790, 1042], [756, 1104], [738, 1144], [736, 1200], [744, 1216],
