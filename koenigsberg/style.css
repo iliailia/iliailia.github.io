@@ -224,9 +224,58 @@ button:not(:disabled):active {
 	background-color: rgba(43, 36, 32, .1);
 }
 
-button:focus-visible, a:focus-visible {
+button:focus-visible, a:focus-visible, summary:focus-visible {
 	outline: 3px solid var(--focus);
 	outline-offset: 2px;
+}
+
+/* Explanation */
+
+summary {
+	padding: 10px 0;
+	cursor: pointer;
+}
+
+details p {
+	margin-bottom: 12px;
+}
+
+#graph {
+	display: block;
+	width: 100%;
+	max-width: 320px;
+	margin: 0 auto 12px;
+}
+
+#graph path {
+	fill: none;
+	stroke: var(--ink);
+	stroke-width: 2;
+}
+
+#graph circle {
+	fill: var(--paper);
+	stroke: var(--ink);
+	stroke-width: 2;
+}
+
+#graph text {
+	fill: var(--ink);
+	font-size: 18px;
+	text-anchor: middle;
+}
+
+#graph .count {
+	font-weight: bold;
+}
+
+#graph .area-name {
+	font-family: 'IM Fell DW Pica SC', serif;
+	text-anchor: end;
+}
+
+#graph .below {
+	text-anchor: start;
 }
 
 footer {
@@ -251,11 +300,11 @@ a {
 /* Beside the map when there is room for it. */
 @media (min-width: 800px) and (min-height: 480px) {
 	main {
-		grid-template: "map header" auto "map controls" 1fr "map footer" auto / auto 280px;
+		grid-template: "map header" auto "map controls" auto "map why" 1fr "map footer" auto / auto 280px;
 		justify-content: center;
 		gap: 24px 32px;
 		max-width: none;
-		height: 100vh;
+		min-height: 100vh;
 		padding: 0 24px;
 	}
 
@@ -265,6 +314,9 @@ a {
 
 	#map {
 		grid-area: map;
+		position: sticky;
+		top: 0;
+		align-self: start;
 		width: auto;
 		height: 100vh;
 	}
@@ -286,6 +338,10 @@ a {
 	.buttons {
 		position: static;
 		margin-top: 16px;
+	}
+
+	details {
+		grid-area: why;
 	}
 
 	footer {
