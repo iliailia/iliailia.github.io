@@ -54,8 +54,40 @@ td {
 }
 
 footer{
-	text-align: right;
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-end;
 	color: #888888;
+}
+
+/* Euler: at rest, looking at the visitor, winking (three frames side by side) */
+a.euler{
+	width: 48px;
+	height: 60px;
+	border-radius: 50%;
+	background: url(koenigsberg/euler.webp) 0 0 / 300% 100%;
+}
+
+a.euler:focus-visible{
+	outline: 2px solid #387EB9;
+	outline-offset: 2px;
+}
+
+a.euler:hover, a.euler:focus-visible{
+	background-position-x: 50%;
+	animation: wink 1.1s step-end;
+}
+
+@keyframes wink{
+	0%{ background-position-x: 50%; }
+	70%{ background-position-x: 100%; }
+	100%{ background-position-x: 50%; }
+}
+
+@media (prefers-reduced-motion: reduce){
+	a.euler:hover, a.euler:focus-visible{
+		animation: none;
+	}
 }
 
 a:link{
