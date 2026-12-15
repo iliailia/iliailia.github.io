@@ -240,6 +240,22 @@ details p {
 	margin-bottom: 12px;
 }
 
+/* Reads as part of the sentence; the dotted line says it can be clicked. */
+#cite {
+	min-height: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	text-decoration: underline dotted;
+	text-underline-offset: 3px;
+}
+
+#reference {
+	color: var(--faded);
+	font-size: 14px;
+	overflow-wrap: break-word;
+}
+
 #graph {
 	display: block;
 	width: 100%;

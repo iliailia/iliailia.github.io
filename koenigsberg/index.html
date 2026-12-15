@@ -43,7 +43,9 @@
 			</div>
 
 			<details>
-				<summary>Why is this impossible?</summary>
+				<summary>Stuck?</summary>
+				<p>No worries, no such walk exists, as Leonhard Euler showed <button type="button" id="cite" aria-expanded="false" aria-controls="reference">in his paper of 1736</button>.</p>
+				<p id="reference" hidden>Euler, L. (1736). <span lang="la">Solutio problematis ad geometriam situs pertinentis</span>. <cite lang="la">Commentarii Academiae Scientiarum Petropolitanae</cite>, 8, pp. 128&ndash;140.</p>
 				<p>Suppose a walk crosses every bridge exactly once. Each time it passes through a land area, it uses up two of its bridges: one to arrive and one to leave. So only the areas where the walk starts and ends can have an odd number of bridges.</p>
 				<svg id="graph" viewBox="0 0 296 224" role="img" aria-label="The land areas and their bridges. Kneiphof has 5 bridges: 2 to Altstadt, 2 to Vorstadt and 1 to Lomse. Altstadt, Lomse and Vorstadt have 3 each.">
 					<path data-joins="north kneiphof" d="M116 28Q88 70 116 112"/>
@@ -59,7 +61,6 @@
 					<g data-area="south"><circle cx="116" cy="196" r="18"/><text class="count" x="116" y="202">3</text><text class="area-name" x="88" y="202">Vorstadt</text></g>
 				</svg>
 				<p>Here all four areas have an odd number of bridges, and a walk has only one start and one end. So there is no such walk.</p>
-				<p>This is the modern way to put it. In his paper of 1736, Leonhard Euler counted how often each area must appear in the sequence of areas visited.</p>
 			</details>
 
 			<footer>

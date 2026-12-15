@@ -169,6 +169,14 @@
 		update();
 	});
 
+	/* Explanation */
+
+	$("#cite").addEventListener("click", () => {
+		const reference = $("#reference");
+		reference.hidden = !reference.hidden;
+		$("#cite").setAttribute("aria-expanded", !reference.hidden);
+	});
+
 	/* Page state */
 
 	function setChoice(g, available, label) {
