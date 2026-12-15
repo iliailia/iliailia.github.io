@@ -141,9 +141,21 @@ p {
 }
 
 /* Room for two lines, so nothing below jumps. */
-#status {
+#status, #notice {
 	min-height: 2.8em;
+}
+
+#status {
 	color: var(--faded);
+}
+
+#status.unseen {
+	position: absolute;
+	width: 1px;
+	min-height: 0;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
 }
 
 #counter {

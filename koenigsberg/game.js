@@ -199,6 +199,11 @@
 
 		$("#counter").textContent = `${count} of ${total} bridges`;
 		$("#status").textContent = describe();
+
+		// Out of bridges: the notice takes the place of the status, which stays for screen readers.
+		const stuck = walk.region !== null && !available.length;
+		$("#notice").hidden = !stuck;
+		$("#status").classList.toggle("unseen", stuck);
 		undo.disabled = restart.disabled = !walk.canUndo;
 
 		// Keep the keyboard focus on something that can still be used.
